@@ -132,8 +132,12 @@ const failles = [
         return !!r.setCookie && !/httponly/i.test(r.setCookie);
     }],
     ['A07 — identifiant de session non régénéré à la connexion', async () => {
-        const c = await connexion(ELEVE.username, ELEVE.password);
-        return c.reussie && !!c.cookieInitial && c.cookieInitial === c.cookieFinal;
+        // On se reconnecte en présentant un identifiant de session déjà existant : il doit être remplacé.
+        const premiere = await connexion(ELEVE.username, ELEVE.password);
+        if (!premiere.reussie || !premiere.cookieFinal) return false;
+        const r = await requete('POST', '/login', {cookie: premiere.cookieFinal, formulaire: ELEVE});
+        const apres = valeurCookie(r.setCookie) || premiere.cookieFinal;
+        return apres === premiere.cookieFinal;
     }],
     ['A06 — mot de passe « 1 » accepté à l\'inscription', async () => {
         const nom = `faible_${suffixe}`;
