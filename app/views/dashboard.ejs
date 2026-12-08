@@ -1,0 +1,8 @@
+<%- include('partials/head') %>
+<h2>Tableau de bord</h2>
+<p>Bienvenue sur votre tableau de bord, <strong><%= user.username %></strong> !</p>
+<ul class="liste">
+    <li><a href="/profil/<%= user.id %>">Mon profil</a></li>
+    <li><a href="/search">Rechercher sur le site</a></li>
+</ul>
+<%- include('partials/foot') %>

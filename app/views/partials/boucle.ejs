@@ -1,0 +1,17 @@
+<div class="boucle">
+    <h4>Défense avec l'agent IA — la boucle en 5 temps (<strong class="defense">Défense</strong>)</h4>
+    <ol class="etapes">
+        <li><strong>Attaquer</strong> : c'est fait. Conservez la <em>preuve</em> (requête, réponse, capture).</li>
+        <li><strong>Corriger avec l'agent</strong> (GitHub Copilot, mode Agent) : donnez-lui la preuve et demandez une
+            correction <em>à la cause</em>, conforme à l'état de l'art, avec une explication. Une seule faille à la fois.</li>
+        <li><strong>Relire le diff</strong> avec la grille : cause ou symptôme ? bonne famille de parade ? fonctionnalité
+            préservée ? aucune route, dépendance ou commande non demandée ?</li>
+        <li><strong>Ré-attaquer</strong> : rejouez l'attaque initiale <em>et</em> une variante.</li>
+        <li><strong>Non-régression</strong> : le cas légitime fonctionne toujours, le cas illégitime est refusé.</li>
+    </ol>
+    <% if (locals.parade) { %>
+        <p class="commentaire">Indice sur la famille de parade attendue : <%= parade %></p>
+    <% } %>
+    <p><strong>Livrable</strong> : preuve de la faille · instruction donnée à l'agent · diff commenté · grille remplie ·
+        résultat du re-test et de la non-régression. Puis <code>git commit</code> avant l'atelier suivant.</p>
+</div>

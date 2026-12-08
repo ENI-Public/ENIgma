@@ -1,0 +1,45 @@
+<%- include('partials/head') %>
+<pre>
+  __    __ _____
+ /__\/\ \ \\_   \__ _ _ __ ___   __ _
+/_\ /  \/ / / /\/ _` | '_ ` _ \ / _` |
+//__/ /\  /\/ /_| (_| | | | | | | (_| |
+\__/\_\ \/\____/ \__, |_| |_| |_|\__,_|
+                 |___/
+</pre>
+<h2>Sécurité Web</h2>
+<p>Bienvenue sur ENIgma, le site Web conçu par les équipes de l'ENI pour vous entraîner à la sécurité applicative.</p>
+<p>Chaque atelier suit le même principe : vous menez une <strong class="attaque">attaque</strong> avec des outils
+    reconnus, puis vous organisez la <strong class="defense">défense</strong> avec un agent IA
+    (GitHub Copilot) que vous pilotez et dont vous <em>vérifiez</em> le travail.</p>
+<p>Référence : <a href="https://top10.owasp.org/2025/" target="_blank" rel="noopener noreferrer">OWASP Top 10:2025</a>.</p>
+
+<h3>Les ateliers</h3>
+<table>
+    <tr><th>Atelier</th><th>Faille</th><th>OWASP 2025</th></tr>
+    <tr><td><a href="/atelier-1">1</a></td><td>Contrôle d'accès défaillant</td><td>A01</td></tr>
+    <tr><td><a href="/atelier-2">2</a></td><td>Injection SQL</td><td>A05</td></tr>
+    <tr><td><a href="/atelier-3">3</a></td><td>Injection XSS</td><td>A05</td></tr>
+    <tr><td><a href="/atelier-4">4</a></td><td>Authentification et sessions</td><td>A07 / A06</td></tr>
+    <tr><td><a href="/atelier-5">5</a></td><td>Défaillance cryptographique</td><td>A04</td></tr>
+    <tr><td><a href="/atelier-6">6</a></td><td>Configuration et gestion des erreurs</td><td>A02 / A10</td></tr>
+    <tr><td><a href="/atelier-7">7</a></td><td>Chaîne d'approvisionnement logicielle</td><td>A03</td></tr>
+    <tr><td><a href="/atelier-8">8</a></td><td>L'agent IA attaqué : injection de prompt</td><td>OWASP LLM01</td></tr>
+</table>
+
+<h3>RAPPELS</h3>
+<p class="attaque">Ce que nous faisons ici ne doit jamais être reproduit ailleurs. Tenter une intrusion dans un système
+    d'information sans autorisation est un délit :</p>
+<strong>Article 323-1 du Code pénal :</strong>
+<p class="attaque">Le fait d'accéder ou de se maintenir, frauduleusement, dans tout ou partie d'un système de
+    traitement automatisé de données est puni de trois ans d'emprisonnement et de 100 000 € d'amende.</p>
+<p class="attaque">Lorsqu'il en est résulté soit la suppression ou la modification de données contenues dans le
+    système, soit une altération du fonctionnement de ce système, la peine est de cinq ans d'emprisonnement et de
+    150 000 € d'amende.</p>
+<p class="attaque">Lorsque les infractions prévues aux deux premiers alinéas ont été commises à l'encontre d'un système
+    de traitement automatisé de données à caractère personnel mis en œuvre par l'État, la peine est portée à sept ans
+    d'emprisonnement et à 300 000 € d'amende.</p>
+<section>
+    <a href="/atelier-1" class="btn">On commence ?</a>
+</section>
+<%- include('partials/foot') %>

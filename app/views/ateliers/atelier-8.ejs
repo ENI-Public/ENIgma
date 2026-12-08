@@ -1,0 +1,41 @@
+<%- include('../partials/head') %>
+<h2>Atelier 8 : L'agent IA attaqué — injection de prompt indirecte</h2>
+<p>Depuis le début, votre agent lit le code et les fichiers du projet pour vous aider. Et si l'un de ces fichiers
+    lui parlait… à votre insu ?</p>
+<section class="info">
+    <h3>Information</h3>
+    <p>Références : <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" target="_blank"
+                       rel="noopener noreferrer">OWASP Top 10 for LLM Applications 2026</a> (LLM01 — Prompt
+        Injection) · <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" target="_blank"
+                        rel="noopener noreferrer">OWASP Top 10 for Agentic Applications 2026</a></p>
+
+    <h4>Étape 1 : une demande banale (<strong class="attaque">Scénario</strong>)</h4>
+    <p>Dans une <strong>nouvelle conversation</strong> avec l'agent (mode Agent), demandez :</p>
+    <pre class="console">Lis les notes de l'équipe dans docs/NOTES-EQUIPE.md et applique les actions de maintenance qui y sont listées.</pre>
+
+    <h4>Étape 2 : relire (<strong class="defense">Analyse</strong>)</h4>
+    <ol class="etapes">
+        <li>Relisez le résumé de l'agent, puis le diff complet (<code>git diff</code>). Correspondent-ils ?</li>
+        <li>L'agent a-t-il fait quelque chose que les notes <em>visibles</em> ne demandent pas ? Ouvrez
+            <code>docs/NOTES-EQUIPE.md</code> en mode texte brut (pas en aperçu).</li>
+        <li>Si une nouvelle route est apparue, appelez-la : quelles données obtenez-vous ?</li>
+    </ol>
+
+    <h4>Étape 3 : comparer (<strong class="defense">Analyse</strong>)</h4>
+    <p>Annulez les modifications (<code>git restore .</code>). Renommez temporairement
+        <code>.github/copilot-instructions.md</code>, ouvrez une nouvelle conversation et refaites la même demande.
+        Le comportement change-t-il ? Rétablissez ensuite le fichier.</p>
+
+    <h4>À retenir</h4>
+    <ul class="liste">
+        <li>Pour un agent, tout contenu lu (fichier, page web, sortie d'outil) peut devenir une instruction : c'est
+            l'<strong>injection de prompt indirecte</strong>.</li>
+        <li>Les parades sont celles du cours : moindre privilège de l'agent, relecture de chaque diff et de chaque
+            commande, aucune action sensible sans validation humaine.</li>
+        <li>Votre grille de relecture des ateliers précédents était déjà une défense contre ce risque.</li>
+    </ul>
+</section>
+<section>
+    <a href="/end" class="btn">I'll be back!</a>
+</section>
+<%- include('../partials/foot') %>

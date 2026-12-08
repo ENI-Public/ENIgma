@@ -1,0 +1,54 @@
+<%- include('../partials/head') %>
+<h2>Atelier 4 : Authentification et sessions (A07:2025 / A06:2025)</h2>
+<p>L'injection SQL est corrigée : il faut trouver autre chose pour entrer. Vous connaissez déjà un nom de compte
+    (atelier 2)…</p>
+<section class="info">
+    <h3>Information</h3>
+    <p>Références : <a href="https://top10.owasp.org/2025/A07_2025-Authentication_Failures/" target="_blank"
+                       rel="noopener noreferrer">OWASP A07:2025 — Authentication Failures</a> ·
+        <a href="https://top10.owasp.org/2025/A06_2025-Insecure_Design/" target="_blank"
+           rel="noopener noreferrer">A06:2025 — Insecure Design</a></p>
+
+    <h4>Partie A — Force brute (<strong class="attaque">Attaque</strong>)</h4>
+    <ol class="etapes">
+        <li>Lancez <a href="https://portswigger.net/burp/communitydownload" target="_blank"
+                      rel="noopener noreferrer">Burp Suite Community</a> et son navigateur intégré (onglet Proxy,
+            « Open browser »).</li>
+        <li>Connectez-vous avec le nom de compte trouvé à l'atelier 2 et un mot de passe quelconque.</li>
+        <li>Dans l'historique du Proxy, retrouvez la requête <code>POST /login</code> et envoyez-la vers
+            <strong>Intruder</strong>.</li>
+        <li>Placez un marqueur de charge (<code>§</code>) uniquement sur la valeur du mot de passe
+            (type d'attaque : <em>Sniper</em>).</li>
+        <li>Charge : liste simple, chargée depuis le fichier <code>app/public/listes/liste-eni.txt</code> du projet
+            (50 mots de passe courants).</li>
+        <li>Lancez l'attaque et triez les résultats par code de statut : une réponse <code>302</code> (redirection vers
+            le tableau de bord) signale le bon mot de passe.</li>
+    </ol>
+    <p class="commentaire">Le serveur a-t-il freiné ou bloqué vos dizaines d'essais ? A-t-il seulement gardé une trace ?</p>
+
+    <h4>Partie B — Le cookie de session (<strong class="attaque">Attaque</strong>)</h4>
+    <ol class="etapes">
+        <li>Déconnecté, ouvrez les outils de développement (onglet Application/Stockage → Cookies) et relevez la valeur
+            du cookie <code>connect.sid</code>.</li>
+        <li>Connectez-vous : la valeur a-t-elle changé ? (Pourquoi est-ce un problème : cherchez « fixation de
+            session ».)</li>
+        <li>Quels attributs manquent au cookie ? Faites le lien avec l'étape 3 de l'atelier 3.</li>
+    </ol>
+
+    <h4>Partie C — La politique de mots de passe (<strong class="attaque">Attaque</strong>)</h4>
+    <p>Sur la page <a href="/register">Inscription</a>, créez un compte avec le mot de passe <code>1</code>. Que se
+        passe-t-il ? Que penser d'une vérification faite uniquement dans le navigateur ?</p>
+
+    <h4>Défense</h4>
+    <p>Trois boucles : limitation des tentatives (et journalisation), sécurisation de la session, politique de mots
+        de passe <em>côté serveur</em>. Ne touchez pas encore au hachage : c'est l'atelier 5.</p>
+    <p class="commentaire">Pour aller plus loin : <a href="/references/anssi-pg-078-authentification-multifacteur-et-mots-de-passe-v2.0.pdf"
+        target="_blank" rel="noopener noreferrer">recommandations ANSSI sur l'authentification multifacteur et les mots de passe (PDF)</a> ·
+        <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html" target="_blank"
+           rel="noopener noreferrer">OWASP Authentication Cheat Sheet</a>.</p>
+    <%- include('../partials/boucle') %>
+</section>
+<section>
+    <a href="/atelier-5" class="btn">Atelier suivant</a>
+</section>
+<%- include('../partials/foot') %>

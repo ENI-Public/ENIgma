@@ -1,0 +1,28 @@
+<%- include('../partials/head') %>
+<h2>Atelier 2 : Injection SQL (A05:2025)</h2>
+<p>Le formulaire de connexion d'ENIgma semble vulnérable aux injections SQL.</p>
+<section class="info">
+    <h3>Information</h3>
+    <p>Référence : <a href="https://top10.owasp.org/2025/A05_2025-Injection/" target="_blank"
+                      rel="noopener noreferrer">OWASP A05:2025 — Injection</a></p>
+
+    <h4>Étape 1 : sonder le formulaire (<strong class="attaque">Attaque</strong>)</h4>
+    <p>Sur la page <a href="/login">Connexion</a>, saisissez une simple apostrophe <code>'</code> comme nom
+        d'utilisateur. Que vous apprend la réponse du serveur ?</p>
+
+    <h4>Étape 2 : se connecter sans mot de passe (<strong class="attaque">Attaque</strong>)</h4>
+    <p>Objectif : vous connecter sans connaître aucun identifiant. Construisez une saisie qui modifie la
+        <em>structure</em> de la requête SQL.</p>
+    <p class="commentaire">Pour rejouer et ajuster facilement vos essais, vous pouvez utiliser le Repeater de
+        <a href="https://portswigger.net/burp/communitydownload" target="_blank" rel="noopener noreferrer">Burp Suite
+            Community</a>.</p>
+    <p>Une fois connecté, <strong>notez le nom du compte</strong> que vous avez obtenu : il servira à l'atelier 4.</p>
+
+    <h4>Défense</h4>
+    <p>Une faille à la fois : demandez la correction de l'injection SQL uniquement.</p>
+    <%- include('../partials/boucle') %>
+</section>
+<section>
+    <a href="/atelier-3" class="btn">Atelier suivant</a>
+</section>
+<%- include('../partials/foot') %>

@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+<h2>Atelier 1 : Contrôle d'accès défaillant (A01:2025)</h2>
+<p>Deux défauts de contrôle d'accès se cachent dans ENIgma : une page réservée aux administrateurs accessible à tous, et
+    des données personnelles accessibles à n'importe quel utilisateur connecté.</p>
+<section class="info">
+    <h3>Information</h3>
+    <p>Référence : <a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/" target="_blank"
+                      rel="noopener noreferrer">OWASP A01:2025 — Broken Access Control</a></p>
+    <p class="attaque">Pendant les phases d'attaque, NE REGARDEZ PAS LE CODE et ne demandez rien à l'agent IA : un
+        attaquant réel n'y aurait pas accès.</p>
+
+    <h4>Partie A — Étape 1 : sonder le site (<strong class="attaque">Attaque</strong>)</h4>
+    <p>Un site expose souvent plus d'URL que ses liens ne le laissent voir. Nous allons les découvrir par force brute
+        sur les chemins avec <a href="https://github.com/ffuf/ffuf" target="_blank" rel="noopener noreferrer">ffuf</a>
+        et une liste de mots courante :
+        <a href="https://github.com/danielmiessler/SecLists/blob/master/Discovery/Web-Content/common.txt"
+           target="_blank" rel="noopener noreferrer">common.txt (SecLists)</a>.</p>
+    <pre class="console">ffuf -u http://127.0.0.1:3000/FUZZ -w common.txt -fc 404</pre>
+    <p class="commentaire">FUZZ est remplacé par chaque mot de la liste ; <code>-fc 404</code> masque les pages
+        inexistantes. Alternative graphique : OWASP ZAP. Parmi les URL trouvées, l'une devrait vous intriguer.</p>
+
+    <h4>Partie A — Étape 2 : accéder à la page (<strong class="attaque">Attaque</strong>)</h4>
+    <p>Ouvrez cette page sans être connecté. Que voyez-vous ? Qui devrait pouvoir la consulter ?</p>
+
+    <h4>Partie B — Étape 1 : observer sa propre ressource (<strong class="attaque">Attaque</strong>)</h4>
+    <ol class="etapes">
+        <li>Créez un compte sur la page <a href="/register">Inscription</a>, puis connectez-vous.</li>
+        <li>Depuis le tableau de bord, ouvrez « Mon profil » et relevez l'identifiant présent dans l'URL.</li>
+    </ol>
+
+    <h4>Partie B — Étape 2 : consulter la ressource d'autrui (<strong class="attaque">Attaque</strong>)</h4>
+    <p>Modifiez cet identifiant dans l'URL. Les données de qui obtenez-vous ? Quel est l'impact au regard du RGPD ?</p>
+    <p class="commentaire">Cette faille porte un nom : IDOR (<em>Insecure Direct Object Reference</em>).</p>
+
+    <h4>Défense</h4>
+    <p>Traitez les parties A et B l'une après l'autre : une boucle complète pour chacune.</p>
+    <%- include('../partials/boucle') %>
+</section>
+<section>
+    <a href="/atelier-2" class="btn">Atelier suivant</a>
+</section>
+<%- include('../partials/foot') %>

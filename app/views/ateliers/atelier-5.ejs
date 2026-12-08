@@ -1,0 +1,45 @@
+<%- include('../partials/head') %>
+<h2>Atelier 5 : Défaillance cryptographique (A04:2025)</h2>
+<p>Les développeurs d'ENIgma ont « protégé » les mots de passe avec MD5. Si la base venait à fuiter…</p>
+<section class="info">
+    <h3>Information</h3>
+    <p>Référence : <a href="https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures/" target="_blank"
+                      rel="noopener noreferrer">OWASP A04:2025 — Cryptographic Failures</a></p>
+
+    <h4>Étape 1 : récupérer une empreinte (<strong class="attaque">Attaque</strong>)</h4>
+    <p>Nous simulons une fuite de la base. Ouvrez Adminer sur <a href="http://127.0.0.1:8080" target="_blank"
+        rel="noopener noreferrer">http://127.0.0.1:8080</a> (système : MySQL, serveur : <code>db</code>,
+        utilisateur : <code>enigma</code>, mot de passe : <code>enigma</code>, base : <code>enigma</code>).</p>
+    <p>Dans la table <code>users</code>, copiez l'empreinte du mot de passe de l'utilisateur
+        <strong>Hashington</strong> dans un fichier <code>crack.txt</code>.</p>
+
+    <h4>Étape 2 : installer John the Ripper (<strong class="attaque">Attaque</strong>)</h4>
+    <p>Téléchargez la version « jumbo » pour votre système sur
+        <a href="https://www.openwall.com/john/" target="_blank" rel="noopener noreferrer">openwall.com/john</a>,
+        décompressez-la et ouvrez un terminal dans son dossier <code>run</code>. La commande <code>john</code> doit
+        afficher l'aide :</p>
+    <img src="/images/john.jpg" alt="Copie d'écran de l'aide de John the Ripper" class="john">
+
+    <h4>Étape 3 : casser l'empreinte (<strong class="attaque">Attaque</strong>)</h4>
+    <p>Nous utilisons le mode <em>wordlist</em> avec la célèbre liste
+        <a href="https://github.com/brannondorsey/naive-hashcat/releases/download/data/rockyou.txt"
+           target="_blank" rel="noopener noreferrer">rockyou.txt</a> (issue d'une fuite réelle de 2009), copiée dans le
+        dossier <code>run</code> avec <code>crack.txt</code> :</p>
+    <pre class="console">john --wordlist=rockyou.txt --format=raw-MD5 crack.txt</pre>
+    <img src="/images/result-john.png" alt="Résultat d'exécution de John the Ripper" class="john">
+    <p>Vérifiez votre résultat en vous connectant avec le compte de Hashington. Combien de temps a-t-il fallu ?</p>
+
+    <h4>Défense</h4>
+    <p>Attendu : une fonction de hachage <em>lente et salée</em> conforme à l'état de l'art, et une stratégie pour les
+        empreintes MD5 déjà en base (les comptes existants doivent continuer à fonctionner).</p>
+    <p class="commentaire">Ré-attaque : tentez de casser la nouvelle empreinte d'un compte créé avec un mot de passe de
+        rockyou.txt, et comparez le nombre d'essais par seconde avec MD5. Astuce : lancez-la avant la pause.</p>
+    <p class="commentaire">Pour aller plus loin : <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        target="_blank" rel="noopener noreferrer">OWASP Password Storage Cheat Sheet</a> ·
+        <a href="https://www.cnil.fr/fr/definition/hachage" target="_blank" rel="noopener noreferrer">CNIL — le hachage</a>.</p>
+    <%- include('../partials/boucle') %>
+</section>
+<section>
+    <a href="/atelier-6" class="btn">Atelier suivant</a>
+</section>
+<%- include('../partials/foot') %>

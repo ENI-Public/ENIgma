@@ -1,0 +1,18 @@
+<%- include('partials/head') %>
+<h2>Recherche</h2>
+<section>
+    <form action="/search">
+        <fieldset>
+            <legend>Recherche</legend>
+            <div>
+                <label for="search">Recherche sur le site</label>
+                <input type="search" name="search" id="search">
+            </div>
+            <input type="submit" value="Rechercher" class="btn">
+        </fieldset>
+    </form>
+</section>
+<% if (locals.searchQuery) { %>
+    <p>Résultat de la recherche pour « <%- searchQuery %> » : aucun résultat.</p>
+<% } %>
+<%- include('partials/foot') %>

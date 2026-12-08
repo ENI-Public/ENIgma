@@ -1,0 +1,7 @@
+.git
+.github
+app/node_modules
+db
+docs
+tests
+*.md

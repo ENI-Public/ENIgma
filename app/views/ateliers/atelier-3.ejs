@@ -1,0 +1,26 @@
+<%- include('../partials/head') %>
+<h2>Atelier 3 : Injection XSS — Cross-Site Scripting (A05:2025)</h2>
+<p>Le <a href="/search">formulaire de recherche</a> réaffiche ce que vous tapez. Est-il protégé ?</p>
+<section class="info">
+    <h3>Information</h3>
+    <p>Référence : <a href="https://top10.owasp.org/2025/A05_2025-Injection/" target="_blank"
+                      rel="noopener noreferrer">OWASP A05:2025 — Injection</a></p>
+
+    <h4>Étape 1 : prouver la faille (<strong class="attaque">Attaque</strong>)</h4>
+    <p>Insérez un script inoffensif qui affiche une boîte de dialogue.</p>
+
+    <h4>Étape 2 : modifier la page (<strong class="attaque">Attaque</strong>)</h4>
+    <p>Changez le titre <code>h1</code> de la page grâce à votre injection.</p>
+
+    <h4>Étape 3 : viser la session (<strong class="attaque">Attaque</strong>)</h4>
+    <p>Connecté, faites afficher <code>document.cookie</code> par votre script. Que voyez-vous ? Qu'en ferait un
+        attaquant qui enverrait ce lien piégé à une victime ? (Vous y reviendrez à l'atelier 4.)</p>
+
+    <h4>Défense</h4>
+    <p>Attendu : une correction à la source <em>et</em> une seconde barrière (défense en profondeur).</p>
+    <%- include('../partials/boucle') %>
+</section>
+<section>
+    <a href="/atelier-4" class="btn">Atelier suivant</a>
+</section>
+<%- include('../partials/foot') %>

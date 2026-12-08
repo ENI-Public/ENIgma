@@ -1,0 +1,52 @@
+# ENIgma — environnement des ateliers. VOLONTAIREMENT VULNÉRABLE : usage local uniquement.
+# Les ports ne sont ouverts que sur 127.0.0.1 : ne modifiez pas ce point.
+name: enigma
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: enigma-root
+      MYSQL_DATABASE: enigma
+      MYSQL_USER: enigma
+      MYSQL_PASSWORD: enigma
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysql", "-h", "127.0.0.1", "-uenigma", "-penigma", "-e", "SELECT 1", "enigma"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  app:
+    image: ghcr.io/${ENIGMA_OWNER:-eni-public}/enigma:${ENIGMA_TAG:-2027.1}
+    build: .
+    environment:
+      NODE_ENV: development
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: enigma
+      DB_PASSWORD: enigma
+      DB_NAME: enigma
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./app:/app
+      - /app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+
+  adminer:
+    image: adminer:latest
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - db
+
+volumes:
+  db-data:

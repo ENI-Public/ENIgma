@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENIgma</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <img src="/images/logo-eni.png" alt="logo ENI">
+    <h1>ENIgma</h1>
+    <nav>
+        <a href="/">Accueil</a>
+        <% if (locals.user) { %>
+            <a href="/dashboard">Tableau de bord (<%= user.username %>)</a>
+            <a href="/logout">Déconnexion</a>
+        <% } else { %>
+            <a href="/login">Connexion</a>
+            <a href="/register">Inscription</a>
+        <% } %>
+    </nav>
+</header>
+<main>

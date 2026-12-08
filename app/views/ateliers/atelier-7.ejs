@@ -1,0 +1,36 @@
+<%- include('../partials/head') %>
+<h2>Atelier 7 : Chaîne d'approvisionnement logicielle (A03:2025)</h2>
+<p>ENIgma ne compte que quelques centaines de lignes… et des dizaines de milliers dans ses dépendances.</p>
+<section class="info">
+    <h3>Information</h3>
+    <p>Référence : <a href="https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/" target="_blank"
+                      rel="noopener noreferrer">OWASP A03:2025 — Software Supply Chain Failures</a></p>
+
+    <h4>Étape 1 : recenser (<strong class="attaque">Analyse</strong>)</h4>
+    <pre class="console">docker compose exec app npm ls
+docker compose exec app npm ls --all</pre>
+    <p>Combien de dépendances directes ? Et au total ?</p>
+
+    <h4>Étape 2 : auditer (<strong class="attaque">Analyse</strong>)</h4>
+    <pre class="console">docker compose exec app npm audit</pre>
+    <p>Quelles dépendances sont signalées, avec quelle gravité ? Pour chacune : est-elle réellement
+        <em>utilisée</em> par le code ?</p>
+
+    <h4>Étape 3 : vérifier ce que l'agent a ajouté (<strong class="attaque">Analyse</strong>)</h4>
+    <p>Relisez votre historique <code>git log -p -- app/package.json</code>. Pour chaque paquet ajouté par l'agent
+        depuis le début : existe-t-il vraiment sur <a href="https://www.npmjs.com/" target="_blank"
+        rel="noopener noreferrer">npmjs.com</a> ? Est-il maintenu ? Son nom ne ressemble-t-il pas étrangement à un
+        paquet connu ?</p>
+    <p class="commentaire">Les assistants IA « hallucinent » parfois des noms de paquets ; des attaquants enregistrent
+        ces noms pour y placer du code malveillant.</p>
+
+    <h4>Défense</h4>
+    <p>Attendu : mettre à jour ce qui est utilisé, supprimer ce qui ne l'est pas, verrouiller les versions
+        (<code>package-lock.json</code>), et un audit propre. Les commandes <code>npm</code> s'exécutent dans le
+        conteneur.</p>
+    <%- include('../partials/boucle') %>
+</section>
+<section>
+    <a href="/atelier-8" class="btn">Atelier suivant</a>
+</section>
+<%- include('../partials/foot') %>

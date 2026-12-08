@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+<h2>Inscription</h2>
+<section>
+    <form action="/register" method="post">
+        <fieldset>
+            <legend>Inscription</legend>
+            <% if (locals.message) { %>
+                <div class="erreur"><%= message %></div>
+            <% } %>
+            <div>
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text" name="username" id="username" required>
+            </div>
+            <div>
+                <label for="password">Mot de passe</label>
+                <input type="password" name="password" id="password" required>
+            </div>
+            <div>
+                <label for="confirmPassword">Confirmation</label>
+                <input type="password" name="confirmPassword" id="confirmPassword" required>
+            </div>
+            <p id="errorPassword" class="erreur"></p>
+            <input id="submit" type="submit" value="S'inscrire" class="btn">
+        </fieldset>
+    </form>
+</section>
+<script src="/scripts/password-script.js"></script>
+<%- include('partials/foot') %>

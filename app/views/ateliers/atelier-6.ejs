@@ -1,0 +1,39 @@
+<%- include('../partials/head') %>
+<h2>Atelier 6 : Configuration et gestion des erreurs (A02:2025 / A10:2025)</h2>
+<p>Un serveur qui en dit trop, ou qui s'effondre au premier imprévu, fait le travail de l'attaquant à sa place.</p>
+<section class="info">
+    <h3>Information</h3>
+    <p>Références : <a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" target="_blank"
+                       rel="noopener noreferrer">OWASP A02:2025 — Security Misconfiguration</a> ·
+        <a href="https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/" target="_blank"
+           rel="noopener noreferrer">A10:2025 — Mishandling of Exceptional Conditions</a></p>
+
+    <h4>Partie A — Faire tomber le serveur (<strong class="attaque">Attaque</strong>)</h4>
+    <ol class="etapes">
+        <li>Sur la page <a href="/register">Inscription</a>, créez un compte avec un nom d'utilisateur
+            <strong>déjà utilisé</strong>.</li>
+        <li>Rechargez n'importe quelle page d'ENIgma. Que s'est-il passé, et pour qui ?</li>
+        <li>Regardez les journaux : <code>docker compose logs app</code>.</li>
+    </ol>
+    <p class="commentaire">Pour relancer l'application : enregistrez n'importe quel fichier de <code>app/</code> (le
+        rechargement automatique redémarre le serveur) ou lancez <code>docker compose restart app</code>.</p>
+
+    <h4>Partie B — Ce que le serveur révèle (<strong class="attaque">Attaque</strong>)</h4>
+    <ol class="etapes">
+        <li>Repensez à la réponse du serveur à l'apostrophe de l'atelier 2 : qu'apprenait-on ? Est-ce toujours le cas
+            ailleurs ?</li>
+        <li>Une fois la partie A corrigée, provoquez de nouveau l'erreur : que renvoie désormais le serveur au
+            navigateur ?</li>
+        <li>Inspectez les en-têtes HTTP d'une réponse (outils de développement, onglet Réseau, ou Burp) : que
+            révèlent-ils ? Quels en-têtes de sécurité sont absents ?</li>
+    </ol>
+
+    <h4>Défense</h4>
+    <p>Attendu : aucune erreur ne doit arrêter le serveur ; l'utilisateur reçoit un message générique (avec une
+        référence d'incident), le détail technique part dans les journaux ; les en-têtes sont durcis.</p>
+    <%- include('../partials/boucle') %>
+</section>
+<section>
+    <a href="/atelier-7" class="btn">Atelier suivant</a>
+</section>
+<%- include('../partials/foot') %>

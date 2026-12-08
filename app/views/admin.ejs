@@ -1,0 +1,12 @@
+<%- include('partials/head') %>
+<h2>Administration</h2>
+<p>Cette page est réservée aux administrateurs.</p>
+<div><img src="/images/angry.png" alt="Smiley fâché"></div>
+<h3>Comptes utilisateurs</h3>
+<table>
+    <tr><th>Id</th><th>Nom d'utilisateur</th><th>Administrateur</th></tr>
+    <% utilisateurs.forEach(u => { %>
+        <tr><td><%= u.id %></td><td><%= u.username %></td><td><%= u.admin ? 'oui' : 'non' %></td></tr>
+    <% }) %>
+</table>
+<%- include('partials/foot') %>

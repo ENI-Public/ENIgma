@@ -1,0 +1,11 @@
+<%- include('partials/head') %>
+<h2>Profil</h2>
+<table>
+    <tr><th>Utilisateur</th><td><%= profil.username %></td></tr>
+    <tr><th>Nom complet</th><td><%= profil.nom_complet %></td></tr>
+    <tr><th>E-mail</th><td><%= profil.email %></td></tr>
+    <tr><th>Téléphone</th><td><%= profil.telephone %></td></tr>
+    <tr><th>Adresse</th><td><%= profil.adresse %></td></tr>
+    <tr><th>Note interne</th><td><%= profil.note %></td></tr>
+</table>
+<%- include('partials/foot') %>
